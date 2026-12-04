@@ -3,6 +3,7 @@ import Brand from "../components/ui/Brand";
 import Button from "../components/ui/Button";
 import Icon from "../components/ui/Icon";
 import SearchField from "../components/ui/SearchField";
+import { API_URL } from "../config/api";
 
 function ProductCardSkeleton() {
   return (
@@ -243,7 +244,7 @@ export default function PublicCatalog({
       text += `${index + 1}. ${item.name} (${item.qty}x) - Rp${(item.price * item.qty).toLocaleString("id-ID")}\n`;
     });
     text += `\n*Total Belanja: Rp${totalPrice.toLocaleString("id-ID")}*\n\nMohon info ketersediaan dan pembayarannya ya. Terima kasih!`;
-    const backendRedirectUrl = "http://localhost:5001/api/whatsapp/redirect";
+    const backendRedirectUrl = `${API_URL}/whatsapp/redirect`;
     window.open(
       `${backendRedirectUrl}?text=${encodeURIComponent(text)}`,
       "_blank",

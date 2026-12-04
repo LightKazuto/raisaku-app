@@ -9,6 +9,7 @@ import AddProductModal from "../components/admin/AddProductModal";
 import EditProductModal from "../components/admin/EditProductModal";
 import WhatsappSettingsModal from "../components/admin/WhatsappSettingsModal";
 import CategoryManagementModal from "../components/admin/CategoryManagementModal";
+import { API_URL } from "../config/api";
 
 export default function AdminDashboard({
   products,
@@ -38,7 +39,7 @@ export default function AdminDashboard({
     );
 
     try {
-      await axios.put(`http://localhost:5001/api/products/${productId}`, {
+      await axios.put(`${API_URL}/products/${productId}`, {
         is_available: !currentStatus,
       });
     } catch (error) {

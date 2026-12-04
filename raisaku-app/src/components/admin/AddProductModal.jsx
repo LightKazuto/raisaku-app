@@ -2,6 +2,7 @@ import { useState } from "react";
 import axios from "axios";
 import Icon from "../ui/Icon";
 import Button from "../ui/Button";
+import { API_URL } from "../../config/api";
 
 export default function AddProductModal({ onClose, onSave, categories = [] }) {
   const [preview, setPreview] = useState("");
@@ -17,7 +18,7 @@ export default function AddProductModal({ onClose, onSave, categories = [] }) {
     }
 
     try {
-      await axios.post("http://localhost:5001/api/products", formData, {
+      await axios.post(`${API_URL}/products`, formData, {
         headers: { "Content-Type": "multipart/form-data" },
       });
       onSave();

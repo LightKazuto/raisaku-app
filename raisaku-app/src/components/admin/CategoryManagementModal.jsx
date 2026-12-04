@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import axios from "axios";
 import Icon from "../ui/Icon";
 import Button from "../ui/Button";
+import { API_URL } from "../../config/api";
 
 export default function CategoryManagementModal({
   onClose,
@@ -21,7 +22,7 @@ export default function CategoryManagementModal({
   const fetchCategories = async () => {
     setIsLoading(true);
     try {
-      const response = await axios.get("http://localhost:5001/api/categories");
+      const response = await axios.get(`${API_URL}/categories`);
       if (response.data.success) {
         setCategories(response.data.data);
       }
@@ -69,7 +70,7 @@ export default function CategoryManagementModal({
       if (editingCategory) {
         // Update existing category
         const response = await axios.put(
-          `http://localhost:5001/api/categories/${editingCategory.id}`,
+          `${API_URL}/categories/${editingCategory.id}`,
           {
             name: trimmedName,
             description: description.trim(),
@@ -87,7 +88,7 @@ export default function CategoryManagementModal({
         }
       } else {
         // Create new category
-        const response = await axios.post("http://localhost:5001/api/categories", {
+        const response = await axios.post(`${API_URL}/categories`, {
           name: trimmedName,
           description: description.trim(),
         });
@@ -131,7 +132,7 @@ export default function CategoryManagementModal({
     setMessage({ type: "", text: "" });
     try {
       const response = await axios.delete(
-        `http://localhost:5001/api/categories/${cat.id}`,
+        `${API_URL}/categories/${cat.id}`,
       );
 
       if (response.data.success) {

@@ -3,6 +3,7 @@ import axios from "axios";
 import Brand from "../components/ui/Brand";
 import Button from "../components/ui/Button";
 import Icon from "../components/ui/Icon";
+import { API_URL } from "../config/api";
 
 export default function LoginAdmin({ onLoginSuccess, onCancel }) {
   const [username, setUsername] = useState("");
@@ -16,7 +17,7 @@ export default function LoginAdmin({ onLoginSuccess, onCancel }) {
     setLoading(true);
 
     try {
-      const response = await axios.post("http://localhost:5001/api/auth/login", {
+      const response = await axios.post(`${API_URL}/auth/login`, {
         username: username.trim(),
         password,
       });

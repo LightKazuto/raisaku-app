@@ -3,6 +3,7 @@ import axios from "axios";
 import PublicCatalog from "./pages/PublicCatalog";
 import AdminDashboard from "./pages/AdminDashboard";
 import LoginAdmin from "./pages/AdminLogin";
+import { API_URL } from "./config/api";
 
 export default function App() {
   const [adminUser, setAdminUser] = useState(() => {
@@ -24,7 +25,7 @@ export default function App() {
 
   const fetchCategories = async () => {
     try {
-      const response = await axios.get("http://localhost:5001/api/categories");
+      const response = await axios.get(`${API_URL}/categories`);
       if (response.data.success) {
         setCategories(response.data.data);
       }
@@ -36,7 +37,7 @@ export default function App() {
   const fetchProducts = async () => {
     setIsLoading(true);
     try {
-      const response = await axios.get("http://localhost:5001/api/products");
+      const response = await axios.get(`${API_URL}/products`);
 
       const formattedData = response.data.data.map((item) => ({
         id: item.id,

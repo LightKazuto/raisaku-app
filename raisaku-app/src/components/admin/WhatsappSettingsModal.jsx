@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import axios from "axios";
 import Icon from "../ui/Icon";
 import Button from "../ui/Button";
+import { API_URL } from "../../config/api";
 
 export default function WhatsappSettingsModal({ onClose }) {
   const [waNumber, setWaNumber] = useState("");
@@ -13,7 +14,9 @@ export default function WhatsappSettingsModal({ onClose }) {
   const fetchCurrentSettings = async () => {
     setIsLoading(true);
     try {
-      const response = await axios.get("http://localhost:5001/api/whatsapp/settings");
+      const response = await axios.get(
+        `${API_URL}/whatsapp/settings`,
+      );
       if (response.data.success) {
         const number = response.data.data.whatsapp_number;
         setCurrentNumber(number);
@@ -45,9 +48,12 @@ export default function WhatsappSettingsModal({ onClose }) {
 
     setIsSaving(true);
     try {
-      const response = await axios.put("http://localhost:5001/api/whatsapp/settings", {
-        whatsapp_number: waNumber.trim(),
-      });
+      const response = await axios.put(
+        `${API_URL}/whatsapp/settings`,
+        {
+          whatsapp_number: waNumber.trim(),
+        },
+      );
 
       if (response.data.success) {
         setCurrentNumber(response.data.data.whatsapp_number);
@@ -114,7 +120,8 @@ export default function WhatsappSettingsModal({ onClose }) {
             <div>
               <div className="flex items-center justify-between mb-2">
                 <label className="text-sm font-bold text-ink">
-                  Nomor WhatsApp CS / Toko <span className="text-red-500">*</span>
+                  Nomor WhatsApp CS / Toko{" "}
+                  <span className="text-red-500">*</span>
                 </label>
                 {currentNumber && (
                   <span className="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-100">

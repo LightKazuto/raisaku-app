@@ -2,6 +2,7 @@ import { useState } from "react";
 import axios from "axios";
 import Icon from "../ui/Icon";
 import Button from "../ui/Button";
+import { API_URL } from "../../config/api";
 
 export default function EditProductModal({
   product,
@@ -26,7 +27,7 @@ export default function EditProductModal({
 
     try {
       await axios.put(
-        `http://localhost:5001/api/products/${product.id}`,
+        `${API_URL}/products/${product.id}`,
         formData,
         {
           headers: { "Content-Type": "multipart/form-data" },
