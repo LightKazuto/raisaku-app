@@ -158,11 +158,11 @@ export default function CategoryManagementModal({
 
   return (
     <div className="fixed inset-0 z-50 grid place-items-end bg-ink/50 p-0 backdrop-blur-sm sm:place-items-center sm:p-5">
-      <div className="max-h-[92vh] w-full max-w-2xl flex flex-col rounded-t-3xl bg-white shadow-2xl sm:rounded-3xl overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+      <div className="max-h-[92dvh] w-full max-w-2xl flex flex-col rounded-t-3xl bg-white shadow-2xl sm:rounded-3xl overflow-hidden animate-in fade-in zoom-in-95 duration-200">
         {/* Header Modal */}
-        <div className="flex items-center justify-between border-b border-line px-6 py-5 sm:px-8">
-          <div className="flex items-center gap-2.5">
-            <span className="grid size-9 place-items-center rounded-xl bg-brand-soft text-brand border border-brand/20">
+        <div className="flex items-center justify-between gap-3 border-b border-line px-4 py-4 sm:px-8 sm:py-5">
+          <div className="flex min-w-0 items-center gap-2.5">
+            <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-brand-soft text-brand border border-brand/20">
               <Icon name="tag" className="size-5" />
             </span>
             <div>
@@ -174,13 +174,13 @@ export default function CategoryManagementModal({
               </p>
             </div>
           </div>
-          <Button className="size-9" onClick={onClose} variant="ghost">
+          <Button className="size-9 shrink-0" onClick={onClose} variant="ghost">
             <Icon name="close" className="size-4" />
           </Button>
         </div>
 
         {/* Content Body */}
-        <div className="overflow-y-auto p-6 sm:p-8 space-y-6">
+        <div className="space-y-5 overflow-y-auto overscroll-contain p-4 sm:space-y-6 sm:p-8">
           {message.text && (
             <div
               className={`p-3.5 rounded-xl text-xs font-bold border ${
@@ -223,7 +223,7 @@ export default function CategoryManagementModal({
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Contoh: Keripik, Minuman, Hampers"
-                  className="field w-full border border-line p-2.5 rounded-xl text-sm bg-white"
+                  className="field"
                   required
                 />
               </div>
@@ -237,16 +237,16 @@ export default function CategoryManagementModal({
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                   placeholder="Contoh: Aneka keripik renyah dan gurih"
-                  className="field w-full border border-line p-2.5 rounded-xl text-sm bg-white"
+                  className="field"
                 />
               </div>
 
-              <div className="flex justify-end gap-2 pt-2">
+              <div className="flex flex-col-reverse gap-2 pt-2 sm:flex-row sm:justify-end">
                 {editingCategory && (
                   <Button
                     type="button"
                     variant="secondary"
-                    className="h-9 px-4 text-xs font-bold"
+                    className="h-10 w-full px-4 text-xs font-bold sm:h-9 sm:w-auto"
                     onClick={handleCancelEdit}
                     disabled={isSubmitting}
                   >
@@ -256,7 +256,7 @@ export default function CategoryManagementModal({
                 <Button
                   type="submit"
                   disabled={isSubmitting}
-                  className="h-9 px-5 text-xs font-bold"
+                  className="h-10 w-full px-5 text-xs font-bold sm:h-9 sm:w-auto"
                 >
                   {isSubmitting
                     ? "Menyimpan..."
@@ -304,7 +304,7 @@ export default function CategoryManagementModal({
                       }`}
                     >
                       <div className="flex-1 min-w-0">
-                        <div className="flex items-center gap-2">
+                        <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                           <strong className="text-sm font-extrabold text-ink">
                             {cat.name}
                           </strong>
@@ -325,11 +325,11 @@ export default function CategoryManagementModal({
                         )}
                       </div>
 
-                      <div className="flex items-center gap-1.5 self-end sm:self-center">
+                      <div className="grid grid-cols-2 gap-1.5 sm:flex sm:self-center">
                         <button
                           type="button"
                           onClick={() => handleStartEdit(cat)}
-                          className="inline-flex items-center gap-1 rounded-lg border border-line bg-white px-2.5 py-1.5 text-xs font-bold text-ink hover:border-brand hover:text-brand transition shadow-sm"
+                          className="inline-flex items-center justify-center gap-1 rounded-lg border border-line bg-white px-3 py-2 text-xs font-bold text-ink hover:border-brand hover:text-brand transition shadow-sm"
                           title="Edit nama kategori"
                         >
                           <Icon name="edit" className="size-3.5" />
@@ -340,7 +340,7 @@ export default function CategoryManagementModal({
                           type="button"
                           onClick={() => handleDelete(cat)}
                           disabled={isDeleting || hasProducts}
-                          className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs font-bold transition shadow-sm ${
+                          className={`inline-flex items-center justify-center gap-1 rounded-lg border px-3 py-2 text-xs font-bold transition shadow-sm ${
                             hasProducts
                               ? "border-line bg-gray-50 text-gray-300 cursor-not-allowed"
                               : "border-line bg-white text-rose-600 hover:border-rose-300 hover:bg-rose-50"
@@ -360,15 +360,19 @@ export default function CategoryManagementModal({
                 })}
               </div>
             )}
+            <p className="mt-3 text-[11px] leading-relaxed text-muted">
+              Kategori yang masih memiliki produk tidak dapat dihapus. Pindahkan
+              atau hapus produknya terlebih dahulu.
+            </p>
           </div>
         </div>
 
         {/* Footer */}
-        <div className="border-t border-line bg-gray-50 px-6 py-4 flex justify-end">
+        <div className="border-t border-line bg-gray-50 px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:px-8 sm:py-4 flex justify-end">
           <Button
             type="button"
             variant="secondary"
-            className="h-10 px-5 text-xs font-bold"
+            className="h-10 w-full px-5 text-xs font-bold sm:w-auto"
             onClick={onClose}
           >
             Tutup

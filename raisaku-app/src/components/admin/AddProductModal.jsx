@@ -30,22 +30,22 @@ export default function AddProductModal({ onClose, onSave, categories = [] }) {
 
   return (
     <div className="fixed inset-0 z-50 grid place-items-end bg-ink/50 p-0 backdrop-blur-sm sm:place-items-center sm:p-5">
-      <div className="max-h-[94vh] w-full max-w-2xl overflow-y-auto rounded-t-3xl bg-white shadow-2xl sm:rounded-3xl">
-        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-line bg-white px-6 py-5 sm:px-8">
+      <div className="max-h-[92dvh] w-full max-w-2xl overflow-y-auto overscroll-contain rounded-t-3xl bg-white shadow-2xl sm:rounded-3xl">
+        <div className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-line bg-white px-4 py-4 sm:px-8 sm:py-5">
           <div>
-            <h2 className="text-xl font-extrabold">Tambah produk baru</h2>
+            <h2 className="text-lg font-extrabold sm:text-xl">Tambah produk baru</h2>
             <p className="mt-1 text-sm text-muted">
               Lengkapi informasi produk Raisaku.
             </p>
           </div>
-          <Button className="size-10" onClick={onClose} variant="ghost">
+          <Button className="size-10 shrink-0" onClick={onClose} variant="ghost">
             <Icon name="close" />
           </Button>
         </div>
-        <form className="space-y-5 p-6 sm:p-8" onSubmit={submit}>
+        <form className="space-y-5 p-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:p-8" onSubmit={submit}>
           <label className="block">
             <span className="mb-2 block text-sm font-bold">Foto produk</span>
-            <span className="relative grid min-h-44 cursor-pointer place-items-center overflow-hidden rounded-2xl border-2 border-dashed border-line bg-surface text-center transition hover:border-brand/50 hover:bg-brand-soft">
+            <span className="relative grid min-h-40 cursor-pointer sm:min-h-44 place-items-center overflow-hidden rounded-2xl border-2 border-dashed border-line bg-surface text-center transition hover:border-brand/50 hover:bg-brand-soft">
               {preview ? (
                 <img
                   alt="Preview produk"
@@ -75,20 +75,20 @@ export default function AddProductModal({ onClose, onSave, categories = [] }) {
               />
             </span>
           </label>
-          <div className="grid gap-5 sm:grid-cols-2">
-            <label className="sm:col-span-2">
+          <div className="grid gap-4 sm:grid-cols-2 sm:gap-5">
+            <label className="block sm:col-span-2">
               <span className="mb-2 block text-sm font-bold">Nama produk</span>
               <input
-                className="field w-full border p-3 rounded-xl"
+                className="field"
                 name="name"
                 placeholder="Contoh: Abon Sapi Original"
                 required
               />
             </label>
-            <label>
+            <label className="block">
               <span className="mb-2 block text-sm font-bold">Harga</span>
               <input
-                className="field w-full border p-3 rounded-xl"
+                className="field"
                 min="0"
                 name="price"
                 placeholder="45000"
@@ -96,10 +96,10 @@ export default function AddProductModal({ onClose, onSave, categories = [] }) {
                 type="number"
               />
             </label>
-            <label>
+            <label className="block">
               <span className="mb-2 block text-sm font-bold">Kategori</span>
               <select
-                className="field w-full border p-3 rounded-xl bg-white"
+                className="field"
                 name="category_id"
                 required
                 defaultValue={categories[0]?.id || ""}
@@ -117,10 +117,10 @@ export default function AddProductModal({ onClose, onSave, categories = [] }) {
                 )}
               </select>
             </label>
-            <label className="sm:col-span-2">
+            <label className="block sm:col-span-2">
               <span className="mb-2 block text-sm font-bold">Deskripsi</span>
               <textarea
-                className="field w-full border p-3 rounded-xl min-h-28 resize-none"
+                className="field min-h-28 resize-none"
                 name="description"
                 placeholder="Ceritakan kelezatan produk ini..."
                 required
@@ -128,10 +128,10 @@ export default function AddProductModal({ onClose, onSave, categories = [] }) {
             </label>
           </div>
           <div className="flex flex-col-reverse gap-3 border-t border-line pt-5 sm:flex-row sm:justify-end">
-            <Button className="h-12 px-6" onClick={onClose} variant="secondary">
+            <Button className="h-12 w-full px-6 sm:w-auto" onClick={onClose} variant="secondary">
               Batal
             </Button>
-            <Button className="h-12 px-7" type="submit">
+            <Button className="h-12 w-full px-7 sm:w-auto" type="submit">
               Simpan Produk
             </Button>
           </div>

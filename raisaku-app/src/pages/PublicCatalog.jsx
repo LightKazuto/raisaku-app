@@ -5,14 +5,18 @@ import Icon from "../components/ui/Icon";
 import SearchField from "../components/ui/SearchField";
 import { API_URL } from "../config/api";
 
+// Grid produk: phone 2 kolom, tablet 3 kolom, desktop 4 kolom
+const PRODUCT_GRID =
+  "grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4 lg:gap-6";
+
 function ProductCardSkeleton() {
   return (
-    <div className="flex flex-col overflow-hidden rounded-3xl border border-line bg-white p-3 shadow-sm animate-pulse">
+    <div className="flex flex-col overflow-hidden rounded-2xl border border-line bg-white p-2 shadow-sm animate-pulse sm:rounded-3xl sm:p-3">
       {/* Image Skeleton */}
-      <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-gray-200" />
+      <div className="relative aspect-square overflow-hidden rounded-xl bg-gray-200 sm:aspect-[4/3] sm:rounded-2xl" />
 
       {/* Body Skeleton */}
-      <div className="flex flex-col flex-1 px-2 pb-2 pt-4">
+      <div className="flex flex-col flex-1 px-1 pb-1 pt-3 sm:px-2 sm:pb-2 sm:pt-4">
         {/* Title */}
         <div className="h-5 bg-gray-200 rounded-lg w-3/4 mb-2.5" />
 
@@ -23,9 +27,9 @@ function ProductCardSkeleton() {
         </div>
 
         {/* Price & Action */}
-        <div className="mt-4 flex items-center justify-between border-t border-line pt-4">
-          <div className="h-6 bg-gray-200 rounded-md w-24" />
-          <div className="h-9 bg-gray-200 rounded-xl w-24" />
+        <div className="mt-3 flex flex-col gap-2.5 border-t border-line pt-3 sm:mt-4 sm:gap-3 sm:pt-4">
+          <div className="h-5 bg-gray-200 rounded-md w-20 sm:h-6 sm:w-24" />
+          <div className="h-9 bg-gray-200 rounded-xl w-full sm:h-10" />
         </div>
       </div>
     </div>
@@ -37,13 +41,13 @@ function ProductCard({ product, cartItem, onAddToCart, onUpdateQty }) {
 
   return (
     <article
-      className={`flex flex-col group overflow-hidden rounded-3xl border border-line bg-white p-3 shadow-sm transition ${
+      className={`flex h-full flex-col group overflow-hidden rounded-2xl border border-line bg-white p-2 shadow-sm transition sm:rounded-3xl sm:p-3 ${
         isOutOfStock
           ? "opacity-75 bg-gray-50/70"
           : "hover:shadow-md hover:border-brand/30"
       }`}
     >
-      <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-gray-100">
+      <div className="relative aspect-square overflow-hidden rounded-xl bg-gray-100 sm:aspect-[4/3] sm:rounded-2xl">
         <img
           alt={product.name}
           className={`h-full w-full object-cover transition duration-500 ${
@@ -51,23 +55,23 @@ function ProductCard({ product, cartItem, onAddToCart, onUpdateQty }) {
           }`}
           src={product.image}
         />
-        <span className="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1.5 text-xs font-bold text-ink backdrop-blur">
+        <span className="absolute left-2 top-2 rounded-full bg-white/90 px-2 py-1 text-[10px] font-bold sm:left-3 sm:top-3 sm:px-3 sm:py-1.5 sm:text-xs text-ink backdrop-blur">
           {product.category}
         </span>
         {isOutOfStock && (
-          <span className="absolute inset-0 grid place-items-center bg-black/50 text-sm font-bold uppercase tracking-widest text-white backdrop-blur-sm">
+          <span className="absolute inset-0 grid place-items-center bg-black/50 text-xs font-bold uppercase tracking-widest text-white backdrop-blur-sm sm:text-sm">
             Habis
           </span>
         )}
       </div>
-      <div className="flex flex-col flex-1 px-2 pb-2 pt-4">
-        <h3 className="text-lg font-extrabold text-ink">{product.name}</h3>
-        <p className="mt-2 line-clamp-2 text-sm leading-5 text-muted flex-1">
+      <div className="flex flex-col flex-1 px-1 pb-1 pt-3 sm:px-2 sm:pb-2 sm:pt-4">
+        <h3 className="line-clamp-2 text-sm font-extrabold leading-snug text-ink sm:text-base lg:text-lg">{product.name}</h3>
+        <p className="mt-1 line-clamp-2 flex-1 text-xs leading-5 text-muted sm:mt-2 sm:text-sm">
           {product.description}
         </p>
-        <div className="mt-4 flex items-center justify-between border-t border-line pt-4">
+        <div className="mt-3 flex flex-col gap-2.5 border-t border-line pt-3 sm:mt-4 sm:gap-3 sm:pt-4">
           <div>
-            <strong className="block text-lg text-brand">
+            <strong className="block text-base text-brand sm:text-lg">
               Rp{product.price.toLocaleString("id-ID")}
             </strong>
           </div>
@@ -76,15 +80,15 @@ function ProductCard({ product, cartItem, onAddToCart, onUpdateQty }) {
             <button
               type="button"
               disabled
-              className="rounded-xl border border-line bg-gray-100 px-4 py-2 text-sm font-bold text-gray-400 cursor-not-allowed select-none opacity-80"
+              className="h-9 w-full rounded-xl border border-line bg-gray-100 px-4 text-sm font-bold text-gray-400 cursor-not-allowed select-none opacity-80 sm:h-10"
             >
               Habis
             </button>
           ) : cartItem ? (
-            <div className="flex items-center gap-2">
+            <div className="flex h-9 items-center justify-between sm:h-10">
               <button
                 onClick={() => onUpdateQty(product.id, -1)}
-                className={`flex size-8 items-center justify-center rounded-lg border font-bold transition ${
+                className={`flex size-9 sm:size-10 items-center justify-center rounded-lg border font-bold transition ${
                   cartItem.qty === 1
                     ? "border-red-200 bg-red-50 text-red-500 hover:bg-red-100"
                     : "border-line bg-surface hover:bg-gray-100 text-ink"
@@ -98,13 +102,13 @@ function ProductCard({ product, cartItem, onAddToCart, onUpdateQty }) {
                 )}
               </button>
 
-              <span className="text-sm font-bold w-5 text-center">
+              <span className="min-w-6 text-center text-sm font-bold">
                 {cartItem.qty}
               </span>
 
               <button
                 onClick={() => onUpdateQty(product.id, 1)}
-                className="flex size-8 items-center justify-center rounded-lg border font-bold transition border-brand bg-brand text-white hover:bg-brand-dark"
+                className="flex size-9 items-center justify-center rounded-lg border font-bold transition sm:size-10 border-brand bg-brand text-white hover:bg-brand-dark"
                 type="button"
               >
                 +
@@ -112,7 +116,7 @@ function ProductCard({ product, cartItem, onAddToCart, onUpdateQty }) {
             </div>
           ) : (
             <Button
-              className="px-4 py-2 text-sm"
+              className="h-9 w-full px-3 text-sm sm:h-10 sm:px-4"
               onClick={() => onAddToCart(product)}
             >
               + Tambah
@@ -254,7 +258,7 @@ export default function PublicCatalog({
   return (
     <div className="min-h-screen bg-canvas text-ink relative">
       <header className="sticky top-0 z-30 border-b border-line/80 bg-white/90 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 py-4 lg:px-8">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:gap-6 sm:px-5 sm:py-4 lg:px-8">
           <Brand />
 
           <div className="mx-auto hidden max-w-xl flex-1 md:block">
@@ -295,30 +299,33 @@ export default function PublicCatalog({
             )}
           </Button>
         </div>
+        <div className="px-4 pb-3 sm:px-5 md:hidden">
+          <SearchField onChange={setSearch} value={search} />
+        </div>
       </header>
 
       <main>
-        <section className="mx-auto max-w-7xl px-5 pt-6 lg:px-8 lg:pt-8">
-          <div className="relative min-h-[31rem] overflow-hidden rounded-[2rem] bg-gray-900 md:min-h-[28rem]">
+        <section className="mx-auto max-w-7xl px-4 pt-4 sm:px-5 sm:pt-6 lg:px-8 lg:pt-8">
+          <div className="relative min-h-[26rem] overflow-hidden rounded-3xl bg-gray-900 sm:min-h-[30rem] md:min-h-[28rem] md:rounded-[2rem]">
             <img
               alt="Sajian hangat khas Raisaku"
               className="absolute inset-0 h-full w-full object-cover md:left-auto md:w-[65%]"
               src="/abon-sapi.jpg"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-gray-900 via-gray-900/80 to-transparent md:bg-gradient-to-r md:from-gray-900 md:via-gray-900/90 md:to-transparent" />
-            <div className="relative z-10 flex min-h-[31rem] max-w-2xl flex-col justify-end p-7 text-white md:justify-center md:p-14">
-              <span className="mb-5 w-fit rounded-full border border-white/25 bg-white/10 px-4 py-2 text-xs font-bold uppercase tracking-widest backdrop-blur">
+            <div className="relative z-10 flex min-h-[26rem] max-w-2xl flex-col justify-end p-5 text-white sm:min-h-[30rem] sm:p-7 md:min-h-[28rem] md:justify-center md:p-14">
+              <span className="mb-4 w-fit rounded-full border border-white/25 bg-white/10 px-3 py-1.5 text-[10px] sm:mb-5 sm:px-4 sm:py-2 sm:text-xs font-bold uppercase tracking-widest backdrop-blur">
                 Dibuat fresh setiap hari
               </span>
-              <h1 className="max-w-xl text-4xl font-extrabold leading-tight tracking-tight md:text-6xl text-white/75">
+              <h1 className="max-w-xl text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl md:text-5xl lg:text-6xl">
                 Rasa rumahan, dibuat sepenuh hati.
               </h1>
-              <p className="mt-5 max-w-lg text-sm leading-7 text-white/75 md:text-base">
+              <p className="mt-4 max-w-lg text-sm leading-6 text-white/80 sm:mt-5 sm:leading-7 md:text-base">
                 Nikmati abon gurih dan puding lembut dari bahan pilihan. Praktis
                 dipesan, hangat rasanya.
               </p>
               <Button
-                className="mt-7 h-12 w-fit bg-brand px-6 !text-white hover:bg-brand-dark"
+                className="mt-6 h-12 w-full bg-brand sm:mt-7 sm:w-fit px-6 !text-white hover:bg-brand-dark"
                 onClick={() =>
                   document
                     .getElementById("produk")
@@ -332,19 +339,19 @@ export default function PublicCatalog({
         </section>
 
         <section
-          className="mx-auto max-w-7xl px-5 py-14 lg:px-8 lg:py-20"
+          className="mx-auto max-w-7xl scroll-mt-20 px-4 py-10 sm:px-5 sm:py-14 lg:px-8 lg:py-20"
           id="produk"
         >
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <div className="flex flex-col justify-between gap-4 sm:gap-6 md:flex-row md:items-end">
             <div>
-              <h2 className="mt-2 text-3xl font-extrabold tracking-tight md:text-4xl">
+              <h2 className="text-2xl font-extrabold tracking-tight sm:text-3xl md:text-4xl">
                 Pilih favoritmu
               </h2>
             </div>
-            <div className="flex w-fit flex-wrap gap-1 rounded-2xl border border-line bg-white p-1.5 shadow-sm">
+            <div className="no-scrollbar -mx-4 flex gap-1 overflow-x-auto px-4 sm:mx-0 sm:w-fit sm:flex-wrap sm:overflow-visible sm:rounded-2xl sm:border sm:border-line sm:bg-white sm:p-1.5 sm:shadow-sm">
               {categoryList.map((item) => (
                 <button
-                  className={`rounded-xl px-5 py-2.5 text-sm font-bold transition ${category === item ? "bg-brand text-white shadow-sm" : "text-gray-500 hover:text-ink hover:bg-gray-50"}`}
+                  className={`shrink-0 whitespace-nowrap rounded-xl px-4 py-2 text-sm font-bold transition sm:px-5 sm:py-2.5 ${category === item ? "bg-brand text-white shadow-sm" : "border border-line bg-white text-gray-500 hover:bg-gray-50 hover:text-ink sm:border-0 sm:bg-transparent"}`}
                   key={item}
                   onClick={() => setCategory(item)}
                   type="button"
@@ -356,8 +363,8 @@ export default function PublicCatalog({
           </div>
 
           {/* Filter Status: Semua / Tersedia / Habis */}
-          <div className="mt-6 flex flex-wrap items-center gap-2">
-            <span className="text-xs font-semibold text-muted mr-1">Status:</span>
+          <div className="no-scrollbar mt-4 flex items-center gap-2 overflow-x-auto sm:mt-6 sm:flex-wrap sm:overflow-visible">
+            <span className="shrink-0 text-xs font-semibold text-muted mr-1">Status:</span>
             {[
               { id: "all", label: "Semua", count: visibleProducts.length },
               { id: "available", label: "Tersedia", count: availableProducts.length },
@@ -367,7 +374,7 @@ export default function PublicCatalog({
                 key={tab.id}
                 type="button"
                 onClick={() => setStatusFilter(tab.id)}
-                className={`inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-bold transition ${
+                className={`inline-flex shrink-0 items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-bold transition ${
                   statusFilter === tab.id
                     ? "bg-ink text-white shadow-sm"
                     : "bg-white border border-line text-muted hover:text-ink hover:border-gray-300"
@@ -389,19 +396,19 @@ export default function PublicCatalog({
 
           {/* Skeleton Loading State */}
           {isLoading ? (
-            <div className="mt-9 space-y-6">
+            <div className="mt-6 space-y-6 sm:mt-9">
               <div className="flex items-center gap-3">
                 <span className="flex size-3 rounded-full bg-gray-200 animate-pulse"></span>
                 <div className="h-6 w-36 bg-gray-200 rounded-lg animate-pulse" />
               </div>
-              <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3">
-                {[...Array(6)].map((_, i) => (
+              <div className={PRODUCT_GRID}>
+                {[...Array(8)].map((_, i) => (
                   <ProductCardSkeleton key={i} />
                 ))}
               </div>
             </div>
           ) : visibleProducts.length === 0 ? (
-            <div className="mt-12 rounded-3xl border border-line bg-white p-12 text-center shadow-sm">
+            <div className="mt-8 rounded-3xl border border-line bg-white p-8 text-center sm:mt-12 sm:p-12 shadow-sm">
               <div className="mx-auto flex size-14 items-center justify-center rounded-2xl bg-gray-100 text-gray-400">
                 <Icon name="search" className="size-6" />
               </div>
@@ -413,14 +420,14 @@ export default function PublicCatalog({
               </p>
             </div>
           ) : (
-            <div className="mt-9 space-y-14">
+            <div className="mt-6 space-y-10 sm:mt-9 sm:space-y-14">
               {/* Bagian Produk Tersedia */}
               {(statusFilter === "all" || statusFilter === "available") && (
                 <div>
-                  <div className="mb-6 flex items-center justify-between">
+                  <div className="mb-4 flex items-center justify-between sm:mb-6">
                     <div className="flex items-center gap-3">
                       <span className="flex size-3 rounded-full bg-emerald-500 ring-4 ring-emerald-100"></span>
-                      <h3 className="text-xl font-extrabold text-ink md:text-2xl">
+                      <h3 className="text-lg font-extrabold text-ink sm:text-xl md:text-2xl">
                         Menu Tersedia
                       </h3>
                       <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-bold text-emerald-700 border border-emerald-200">
@@ -430,7 +437,7 @@ export default function PublicCatalog({
                   </div>
 
                   {availableProducts.length > 0 ? (
-                    <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3">
+                    <div className={PRODUCT_GRID}>
                       {availableProducts.map((product) => (
                         <ProductCard
                           key={product.id}
@@ -457,14 +464,14 @@ export default function PublicCatalog({
                 <div
                   className={
                     statusFilter === "all" && availableProducts.length > 0
-                      ? "pt-12 border-t border-line/80"
+                      ? "pt-10 border-t border-line/80 sm:pt-12"
                       : ""
                   }
                 >
-                  <div className="mb-6 flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+                  <div className="mb-4 flex flex-col gap-1 sm:mb-6 sm:flex-row sm:items-center sm:justify-between">
                     <div className="flex items-center gap-3">
                       <span className="flex size-3 rounded-full bg-rose-500 ring-4 ring-rose-100"></span>
-                      <h3 className="text-xl font-extrabold text-ink md:text-2xl">
+                      <h3 className="text-lg font-extrabold text-ink sm:text-xl md:text-2xl">
                         Stok Habis
                       </h3>
                       <span className="rounded-full bg-rose-50 px-2.5 py-0.5 text-xs font-bold text-rose-700 border border-rose-200">
@@ -477,7 +484,7 @@ export default function PublicCatalog({
                   </div>
 
                   {outOfStockProducts.length > 0 ? (
-                    <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3">
+                    <div className={PRODUCT_GRID}>
                       {outOfStockProducts.map((product) => (
                         <ProductCard
                           key={product.id}
@@ -515,9 +522,9 @@ export default function PublicCatalog({
       </main>
 
       {toastMsg && (
-        <div className="fixed bottom-10 left-1/2 -translate-x-1/2 z-50">
-          <div className="animate-bounce bg-ink text-white px-6 py-3 rounded-full shadow-2xl flex items-center gap-3 font-bold text-sm whitespace-nowrap">
-            <span className="bg-green-500 rounded-full p-1">
+        <div className="fixed bottom-6 left-1/2 z-50 w-max max-w-[calc(100vw-2rem)] -translate-x-1/2 sm:bottom-10">
+          <div className="animate-bounce bg-ink text-white px-4 py-2.5 rounded-full shadow-2xl flex items-center gap-2.5 font-bold text-xs sm:px-6 sm:py-3 sm:gap-3 sm:text-sm">
+            <span className="shrink-0 bg-green-500 rounded-full p-1">
               <svg
                 className="w-4 h-4 text-white"
                 fill="none"
@@ -546,10 +553,10 @@ export default function PublicCatalog({
           onClick={() => setIsCartOpen(false)}
         />
         <div
-          className={`absolute inset-y-0 right-0 flex max-w-full w-full sm:w-[400px] transform transition-transform duration-300 ease-in-out ${isCartOpen ? "translate-x-0" : "translate-x-full"}`}
+          className={`absolute inset-y-0 right-0 flex max-w-full w-full sm:w-[420px] transform transition-transform duration-300 ease-in-out ${isCartOpen ? "translate-x-0" : "translate-x-full"}`}
         >
           <div className="flex h-full w-full flex-col bg-white shadow-2xl">
-            <div className="flex items-center justify-between border-b border-line px-6 py-5">
+            <div className="flex items-center justify-between border-b border-line px-4 py-4 sm:px-6 sm:py-5">
               <div className="flex items-center gap-2.5">
                 <h2 className="text-xl font-extrabold">Keranjang Pesanan</h2>
                 {totalItems > 0 && (
@@ -566,7 +573,7 @@ export default function PublicCatalog({
               </button>
             </div>
 
-            <div className="flex-1 overflow-y-auto p-6">
+            <div className="flex-1 overflow-y-auto px-4 py-2 sm:p-6">
               {cart.length === 0 ? (
                 <div className="flex flex-col items-center justify-center h-full text-center text-muted">
                   <svg
@@ -637,7 +644,7 @@ export default function PublicCatalog({
                             </button>
                           </div>
                         </div>
-                        <div className="text-right">
+                        <div className="shrink-0 text-right">
                           <p className="font-extrabold text-ink text-sm">
                             Rp{(item.price * item.qty).toLocaleString("id-ID")}
                           </p>
@@ -650,7 +657,7 @@ export default function PublicCatalog({
             </div>
 
             {cart.length > 0 && (
-              <div className="border-t border-line bg-gray-50 p-6">
+              <div className="border-t border-line bg-gray-50 p-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:p-6">
                 <div className="flex justify-between text-base font-bold text-ink mb-5">
                   <p>Total Belanja</p>
                   <p className="text-lg text-brand font-extrabold">

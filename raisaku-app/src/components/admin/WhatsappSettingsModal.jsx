@@ -77,10 +77,10 @@ export default function WhatsappSettingsModal({ onClose }) {
 
   return (
     <div className="fixed inset-0 z-50 grid place-items-end bg-ink/50 p-0 backdrop-blur-sm sm:place-items-center sm:p-5">
-      <div className="w-full max-w-lg rounded-t-3xl bg-white shadow-2xl sm:rounded-3xl overflow-hidden animate-in fade-in zoom-in-95 duration-200">
-        <div className="flex items-center justify-between border-b border-line px-6 py-5 sm:px-8">
-          <div className="flex items-center gap-2.5">
-            <span className="grid size-9 place-items-center rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-100">
+      <div className="max-h-[92dvh] w-full max-w-lg overflow-y-auto overscroll-contain rounded-t-3xl bg-white shadow-2xl sm:rounded-3xl animate-in fade-in zoom-in-95 duration-200">
+        <div className="flex items-center justify-between gap-3 border-b border-line px-4 py-4 sm:px-8 sm:py-5">
+          <div className="flex min-w-0 items-center gap-2.5">
+            <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-100">
               <Icon name="whatsapp" className="size-5" />
             </span>
             <div>
@@ -92,12 +92,12 @@ export default function WhatsappSettingsModal({ onClose }) {
               </p>
             </div>
           </div>
-          <Button className="size-9" onClick={onClose} variant="ghost">
+          <Button className="size-9 shrink-0" onClick={onClose} variant="ghost">
             <Icon name="close" className="size-4" />
           </Button>
         </div>
 
-        <form onSubmit={handleSave} className="p-6 sm:p-8 space-y-5">
+        <form onSubmit={handleSave} className="space-y-5 p-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:p-8">
           {message.text && (
             <div
               className={`p-3.5 rounded-xl text-xs font-bold border ${
@@ -118,7 +118,7 @@ export default function WhatsappSettingsModal({ onClose }) {
             </div>
           ) : (
             <div>
-              <div className="flex items-center justify-between mb-2">
+              <div className="mb-2 flex flex-col gap-1.5 sm:flex-row sm:items-center sm:justify-between">
                 <label className="text-sm font-bold text-ink">
                   Nomor WhatsApp CS / Toko{" "}
                   <span className="text-red-500">*</span>
@@ -137,7 +137,7 @@ export default function WhatsappSettingsModal({ onClose }) {
                   onChange={(e) => setWaNumber(e.target.value)}
                   placeholder="Contoh: 08123456789 atau 628123456789"
                   disabled={isSaving}
-                  className="w-full h-12 px-4 rounded-xl border border-line text-sm font-semibold outline-none focus:border-brand focus:ring-4 focus:ring-brand/10 transition disabled:bg-gray-100"
+                  className="w-full h-12 px-4 rounded-xl border border-line text-base sm:text-sm font-semibold outline-none focus:border-brand focus:ring-4 focus:ring-brand/10 transition disabled:bg-gray-100"
                   required
                 />
               </div>
@@ -152,7 +152,7 @@ export default function WhatsappSettingsModal({ onClose }) {
 
           <div className="flex flex-col-reverse gap-3 border-t border-line pt-5 sm:flex-row sm:justify-end">
             <Button
-              className="h-11 px-5 text-sm"
+              className="h-11 w-full px-5 text-sm sm:w-auto"
               onClick={onClose}
               disabled={isSaving}
               variant="secondary"
@@ -160,7 +160,7 @@ export default function WhatsappSettingsModal({ onClose }) {
               Batal
             </Button>
             <Button
-              className="h-11 px-6 text-sm"
+              className="h-11 w-full px-6 text-sm sm:w-auto"
               type="submit"
               disabled={isLoading || isSaving}
             >
